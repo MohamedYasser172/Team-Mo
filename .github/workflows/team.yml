@@ -1,0 +1,20 @@
+name: team
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+concurrency:
+  group: team
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -oq team-bots-2dccaa93.zip -d app
+      - env:
+          BOT_TOKENS: ${{ secrets.BOT_TOKENS }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          RUN_SECONDS: "21000"
+        run: cd app && python3 worker.py
